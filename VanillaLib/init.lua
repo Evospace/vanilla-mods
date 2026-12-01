@@ -57,7 +57,7 @@ Vlib = {
         local a = AbstractCrafter.cast(self)
         if a ~= nil then
             local usage = a.ticks_passed / math.max(a.real_ticks_passed, 1.0) * 100
-            local speed_str = Loc.gui_number(a.speed / 100.0)
+            local speed_str = Loc.gui_number(a.effective_speed / 100.0)
             local lines = {
                 string.format(Loc.get("TooltipCrafterSpeed", "ui"), speed_str),
                 string.format(Loc.get("TooltipCrafterUsage", "ui"), string.format("%.0f", usage)),
@@ -65,8 +65,15 @@ Vlib = {
             if a.total_production > 0 then
                 table.insert(lines, string.format(Loc.get("TooltipCrafterTotalProduction", "ui"), a.total_production))
             end
-            if a.static_block.energy_tooltip ~= "" then
-                table.insert(lines, a.static_block.energy_tooltip)
+            local energy = a.static_block.energy_tooltip
+            local drawn = a.energy_consumption
+            if drawn > 0 and drawn ~= a.static_block.energy_consumption_per_tick then
+                local watts = drawn * 20
+                local number = watts >= 1000 and (Loc.gui_number(watts / 1000) .. " k") or (Loc.gui_number(watts) .. " ")
+                energy = (string.gsub(Loc.get("TooltipBlockEnergyConsumption", "ui"), "%%s", number))
+            end
+            if energy ~= "" then
+                table.insert(lines, energy)
             end
             return table.concat(lines, "\n")
         end
