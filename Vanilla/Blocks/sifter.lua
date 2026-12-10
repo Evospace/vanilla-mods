@@ -5,9 +5,6 @@ local logic = function(self)
     crafter.recipes = RecipeDictionary.get("SifterRecipeDictionary")
     crafter.speed = Vlib.get_speed(crafter)
 
-    Vlib.add_single_slot_invs(crafter.crafter_input_container, crafter, "ii", 1)
-    Vlib.add_single_slot_invs(crafter.crafter_output_container, crafter, "io", 3)
-        
     local inv = ResourceInventory.new(crafter, "rii")
     crafter.energy_input_inventory = inv
     
