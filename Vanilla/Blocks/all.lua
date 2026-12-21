@@ -118,5 +118,4 @@ return function()
     Vlib.FillBlockCustom({"PowerPole", "PowerTower", "PowerPylon"}, require('./power_pole'))
 
     Vlib.FillBlockCustom({"Stairs", "Corner", "Beam", "Scaffold", "Chair", "Table", "Ladder", "Fence", "Column", "Floor", "WarningSign"}, require('./designable'))
-    Vlib.FillBlockCustom({"AncientGate", "AncientAltar", "AncientStele", "AncientPillar"}, require('./designable'))
 end
