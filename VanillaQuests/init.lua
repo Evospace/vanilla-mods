@@ -482,9 +482,10 @@ function VanillaQuestsMod.init()
          Loc.new("RunSteelExperimentsDesc1", "quests"),
          Loc.new("RunSteelExperimentsDesc2", "quests"),
       },
-      context = { "CopperResearchLaboratory", "Triod", "CopperPipe", "CopperConveyor", "CopperBlastFurnace" },
+      context = { "Portal", "CopperResearchLaboratory", "Triod", "CopperPipe", "CopperConveyor", "CopperBlastFurnace" },
       unlocks = { "SmeltSteel" },
       objectives = {
+         qb.research("PortalTier1", { label = Loc.new("ObjBuildPortalFoundation", "quests") }),
          qb.consume_item({ "CopperConveyor" }, 25,
             { label = Loc.new("ObjRunSteelExperiments", "quests") }),
          qb.research("SteelProduction", { label = Loc.new("ObjResearchSteelProduction", "quests") }),
@@ -639,9 +640,10 @@ function VanillaQuestsMod.init()
       description = {
          Loc.new("ResearchAluminiumDesc1", "quests"),
       },
-      context = { "SteelElectrolyzer", "SteelArcSmelter", "SteelSeparator", "AluminiumPlate" },
+      context = { "Portal", "SteelElectrolyzer", "SteelArcSmelter", "SteelSeparator", "AluminiumPlate" },
       unlocks = { "RunAluminiumExperiments" },
       objectives = {
+         qb.research("PortalTier2", { label = Loc.new("ObjBuildPortalFoundation", "quests") }),
          qb.research("Electrolyzer", { label = Loc.new("ObjResearchElectrolyzer", "quests") }),
          qb.research("AdvancedSmelting", { label = Loc.new("ObjResearchAdvancedSmelting", "quests") }),
          qb.research("Separator", { label = Loc.new("ObjResearchSeparator", "quests") }),
